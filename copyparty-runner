@@ -1,0 +1,48 @@
+#!/bin/bash
+# Wrapper for copyparty
+
+# Errors are fatal
+set -e
+
+TARGET="docroot"
+PORT=""
+
+pushd "$TARGET" > /dev/null
+
+function print_syntax() {
+    echo "! "
+    echo "! Syntax: $0 (http|https) [ args [ args ] ]"
+    echo "! "
+    exit 1
+} # End of print_syntax()
+
+function parse_args() {
+
+    if test "$1" == "-h"
+    then
+        print_syntax
+
+    elif test "$1" == "--help"
+    then
+        print_syntax
+
+    elif test "$1" == "http"
+    then
+        PORT="80"
+
+    elif test "$1" == "https"
+    then
+        PORT="443"
+
+    else
+        print_syntax
+    fi
+
+}
+
+parse_args "$@"
+# Consume the first argument
+shift 
+
+echo "TEST: $@"
+copyparty -p "$PORT" $@ 

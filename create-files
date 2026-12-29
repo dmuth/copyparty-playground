@@ -1,0 +1,23 @@
+#!/bin/bash
+# Create our files
+
+# Errors are fatal
+set -e
+
+TARGET="docroot"
+
+mkdir -p "$TARGET"
+
+pushd "$TARGET" > /dev/null
+
+for I in {1..5}; do
+    FILE="test-data-1gb-$I.dat"
+    echo "# Writing file ${FILE}..."
+    dd if=/dev/zero of="${FILE}" bs=1M count=1024
+done
+
+FILE="test-data-10gb.dat"
+echo "# Writing file ${FILE}..."
+dd if=/dev/zero of="${FILE}" bs=1M count=10240
+
+echo "# Done!"
