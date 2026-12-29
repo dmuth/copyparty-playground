@@ -44,5 +44,4 @@ parse_args "$@"
 # Consume the first argument
 shift 
 
-echo "TEST: $@"
-copyparty -p "$PORT" $@ 
+copyparty -p "$PORT" --qr $@ 
